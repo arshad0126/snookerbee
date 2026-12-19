@@ -22,6 +22,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '2.5.1',
+    date: '2026-12-19',
+    title: 'Sign-in screen fits your phone',
+    fixed: [
+      'The sign-in screen no longer scrolls on a phone held sideways or on smaller phones. Everything sits on one screen, like an app.',
+      'The home screen no longer scrolls on a phone held sideways when a Resume match card is showing.',
+    ],
+  },
+  {
     version: '2.5.0',
     date: '2026-11-08',
     title: 'A new switch for light and dark',
