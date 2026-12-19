@@ -165,6 +165,47 @@
 .landing-ball:nth-child(6) { background: radial-gradient(circle at 35% 35%, #f472b6, var(--ball-pink), #9d174d); }
 .landing-ball:nth-child(7) { background: radial-gradient(circle at 35% 35%, #475569, var(--ball-black), #000000); }
 
+/* The sign-in screen must fit the phone without scrolling, like an app's
+   first screen. At full size it is about 600px tall, which is taller than any
+   phone held sideways (375–440px) and than a small phone in Safari. Short
+   screens get the same layout with tighter spacing and a smaller logo. */
+@media (max-height: 640px) {
+  .landing-page { padding: var(--space-lg); }
+  .landing-logo { margin-bottom: var(--space-lg); }
+  .landing-logo-icon { width: 72px; height: 72px; border-radius: 20px; }
+  .landing-actions { margin-top: var(--space-xl); }
+  .landing-balls { margin-top: var(--space-lg); }
+}
+
+@media (max-height: 500px) {
+  .landing-page { padding: var(--space-md); }
+  .landing-page::before { inset: 10px; }
+  .landing-logo { margin-bottom: var(--space-sm); }
+  .landing-logo-icon { width: 56px; height: 56px; border-radius: 16px; margin-bottom: var(--space-sm); }
+  .landing-logo-icon svg { width: 32px; height: 32px; }
+  .landing-title { font-size: var(--text-3xl); line-height: 1.15; }
+  .landing-subtitle { font-size: var(--text-sm); }
+  .landing-actions { gap: var(--space-sm); margin-top: var(--space-lg); }
+  .landing-actions .btn-lg { padding: var(--space-sm) var(--space-xl); min-height: 48px; }
+  .landing-divider { margin: 0; }
+  .landing-balls { margin-top: var(--space-md); }
+  .landing-theme { top: max(var(--space-sm), env(safe-area-inset-top)); }
+}
+
+/* Smallest phones held sideways, or Safari with its toolbars showing. */
+@media (max-height: 400px) {
+  .landing-page { padding: var(--space-sm) var(--space-md); }
+  .landing-logo-icon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: var(--space-xs); }
+  .landing-logo-icon svg { width: 26px; height: 26px; }
+  .landing-title { font-size: var(--text-2xl); }
+  .landing-actions { margin-top: var(--space-md); }
+  .landing-balls { margin-top: var(--space-sm); }
+}
+
+@media (max-height: 340px) {
+  .landing-balls { display: none; }
+}
+
 /* --- Dashboard Page --- */
 .dashboard-page {
   min-height: 100dvh;

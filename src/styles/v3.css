@@ -242,6 +242,11 @@ body.light-theme .theme-backdrop { color: var(--accent-sage); opacity: 0.07; }
   .db-recent { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .db-new { min-height: 128px; padding: 16px 18px; }
   .db-new-title { font-size: 24px; }
+  /* With a Resume card on top, the left column was ~40px taller than the
+     screen and scrolled. Slim the two cards so everything stays in view. */
+  .db-left:has(.db-resume) .db-resume { padding-top: 8px; padding-bottom: 8px; }
+  .db-left:has(.db-resume) .db-new { min-height: 0; padding: 12px 16px; }
+  .db-left:has(.db-resume) .db-new-eyebrow { display: none; }
 }
 
 /* Smaller phones in landscape (e.g. 390pt tall): everything on the left fits. */
